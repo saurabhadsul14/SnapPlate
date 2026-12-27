@@ -8,7 +8,7 @@ const Bookmarks = ({ user }) => {
   const [selectedRecipe, setSelectedRecipe] = useState(null);
 
   const fetchBookmarks = () => {
-    fetch(`http://localhost:5000/api/bookmarks/${user.uid}`)
+    fetch(`https://snapplate-backend.onrender.com/api/bookmarks/${user.uid}`)
       .then((res) => res.json())
       .then((data) => {
         setBookmarks(data);
@@ -27,9 +27,12 @@ const Bookmarks = ({ user }) => {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/bookmarks/${id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `https://snapplate-backend.onrender.com/api/bookmarks/${id}`,
+        {
+          method: "DELETE",
+        },
+      );
 
       if (res.ok) {
         setBookmarks((prev) => prev.filter((item) => item._id !== id));

@@ -26,7 +26,7 @@ const ExpenseTracker = ({ user }) => {
   ];
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/expenses/${user.uid}`)
+    fetch(`https://snapplate-backend.onrender.com/api/expenses/${user.uid}`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) setExpenses(data);
@@ -58,17 +58,20 @@ const ExpenseTracker = ({ user }) => {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/api/expenses/add", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          user_uid: user.uid,
-          item: cleanItem,
-          amount: parsedAmount,
-          category,
-          custom_date: expenseDate,
-        }),
-      });
+      const res = await fetch(
+        "https://snapplate-backend.onrender.com/api/expenses/add",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_uid: user.uid,
+            item: cleanItem,
+            amount: parsedAmount,
+            category,
+            custom_date: expenseDate,
+          }),
+        },
+      );
 
       const data = await res.json();
       if (!res.ok)
@@ -91,7 +94,7 @@ const ExpenseTracker = ({ user }) => {
       return;
     }
     try {
-      await fetch(`http://localhost:5000/api/expenses/${id}`, {
+      await fetch(`https://snapplate-backend.onrender.com/api/expenses/${id}`, {
         method: "DELETE",
       });
       setExpenses(expenses.filter((exp) => exp._id !== id));

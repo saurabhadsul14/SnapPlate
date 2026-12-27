@@ -9,7 +9,9 @@ const RecipeHistory = ({ user, onBookmark }) => {
   useEffect(() => {
     if (!user?.uid) return;
 
-    fetch(`http://localhost:5000/api/ai-recipe/history/${user.uid}`)
+    fetch(
+      `https://snapplate-backend.onrender.com/api/ai-recipe/history/${user.uid}`,
+    )
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -26,7 +28,7 @@ const RecipeHistory = ({ user, onBookmark }) => {
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/ai-recipe/history/${id}`,
+        `https://snapplate-backend.onrender.com/api/ai-recipe/history/${id}`,
         {
           method: "DELETE",
         },

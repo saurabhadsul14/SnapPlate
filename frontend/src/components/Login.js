@@ -76,7 +76,7 @@ const Login = ({ setUser }) => {
   };
 
   const saveUserToDB = async (uid, name, email) => {
-    await fetch("http://localhost:5000/api/users/profile", {
+    await fetch("https://snapplate-backend.onrender.com/api/users/profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ uid, name, email }),

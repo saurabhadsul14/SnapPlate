@@ -24,11 +24,14 @@ const ManualEntryModal = ({ user, todayStr, onClose, onSaved }) => {
     setStep("reviewing");
     setError("");
     try {
-      const res = await fetch("http://localhost:5000/api/nutrition/estimate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ foodText }),
-      });
+      const res = await fetch(
+        "https://snapplate-backend.onrender.com/api/nutrition/estimate",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ foodText }),
+        },
+      );
       const data = await res.json();
       if (data.error) throw new Error(data.error);
       setEstimated(data);
@@ -44,26 +47,29 @@ const ManualEntryModal = ({ user, todayStr, onClose, onSaved }) => {
     if (!estimated) return;
     setStep("saving");
     try {
-      await fetch("http://localhost:5000/api/nutrition/log-intake", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          user_uid: user.uid,
-          date: todayStr,
-          food_name: estimated.food_name,
-          status: "Consumed",
-          servingsConsumed: 1,
-          baseMacros: {
-            calories: estimated.calories,
-            protein: estimated.protein,
-            carbs: estimated.carbs,
-            fats: estimated.fats,
-            sodium: estimated.sodium,
-            fiber: 0,
-            sugar: 0,
-          },
-        }),
-      });
+      await fetch(
+        "https://snapplate-backend.onrender.com/api/nutrition/log-intake",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_uid: user.uid,
+            date: todayStr,
+            food_name: estimated.food_name,
+            status: "Consumed",
+            servingsConsumed: 1,
+            baseMacros: {
+              calories: estimated.calories,
+              protein: estimated.protein,
+              carbs: estimated.carbs,
+              fats: estimated.fats,
+              sodium: estimated.sodium,
+              fiber: 0,
+              sugar: 0,
+            },
+          }),
+        },
+      );
       setStep("done");
       setTimeout(() => {
         onSaved();
@@ -252,7 +258,9 @@ const NutritionAnalyzer = ({ user }) => {
   }, [user.uid]);
 
   const fetchDailyIntake = () => {
-    fetch(`http://localhost:5000/api/nutrition/daily/${user.uid}/${todayStr}`)
+    fetch(
+      `https://snapplate-backend.onrender.com/api/nutrition/daily/${user.uid}/${todayStr}`,
+    )
       .then((res) => res.json())
       .then((data) => {
         if (data) setDayLog(data);
@@ -263,7 +271,7 @@ const NutritionAnalyzer = ({ user }) => {
     setInsightsLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:5000/api/nutrition/insights/${user.uid}/${todayStr}`,
+        `https://snapplate-backend.onrender.com/api/nutrition/insights/${user.uid}/${todayStr}`,
       );
       if (res.ok) setAiInsights(await res.json());
     } catch (err) {

@@ -879,7 +879,7 @@ const MealPlanner = ({ user, onBookmark }) => {
       10,
     );
     if (storedWeek && storedWeek !== currentWeek) {
-      fetch("http://localhost:5000/api/mealplanner/reset", {
+      fetch("https://snapplate-backend.onrender.com/api/mealplanner/reset", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user_uid: user.uid }),
@@ -903,7 +903,7 @@ const MealPlanner = ({ user, onBookmark }) => {
       localStorage.removeItem("global_passthrough_query");
       setIsSearching(true);
       fetch(
-        `http://localhost:5000/api/external/recipes?query=${encodeURIComponent(globalQueryString)}`,
+        `https://snapplate-backend.onrender.com/api/external/recipes?query=${encodeURIComponent(globalQueryString)}`,
       )
         .then((res) => res.json())
         .then((data) => {
@@ -925,7 +925,7 @@ const MealPlanner = ({ user, onBookmark }) => {
     const delayDebounceFn = setTimeout(() => {
       setIsSearching(true);
       fetch(
-        `http://localhost:5000/api/external/recipes?query=${encodeURIComponent(searchQuery)}`,
+        `https://snapplate-backend.onrender.com/api/external/recipes?query=${encodeURIComponent(searchQuery)}`,
       )
         .then((res) => res.json())
         .then((data) => {
@@ -956,7 +956,7 @@ const MealPlanner = ({ user, onBookmark }) => {
   }, [user.uid]);
 
   const fetchPlannerData = () => {
-    fetch(`http://localhost:5000/api/mealplanner/${user.uid}`)
+    fetch(`https://snapplate-backend.onrender.com/api/mealplanner/${user.uid}`)
       .then((res) => res.json())
       .then((data) => {
         if (data && Array.isArray(data.days)) {
@@ -970,11 +970,14 @@ const MealPlanner = ({ user, onBookmark }) => {
   const handleGoalChange = async (targetGoal) => {
     setCurrentGoal(targetGoal);
     try {
-      const res = await fetch("http://localhost:5000/api/mealplanner/goal", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_uid: user.uid, goal: targetGoal }),
-      });
+      const res = await fetch(
+        "https://snapplate-backend.onrender.com/api/mealplanner/goal",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_uid: user.uid, goal: targetGoal }),
+        },
+      );
       if (res.ok) fetchPlannerData();
     } catch (err) {
       console.error("Goal change failed:", err);
@@ -985,11 +988,14 @@ const MealPlanner = ({ user, onBookmark }) => {
     setAiLoading(true);
     setAiSuggestions([]);
     try {
-      const res = await fetch("http://localhost:5000/api/mealplanner/suggest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ goal: currentGoal, mealType: activeSlot }),
-      });
+      const res = await fetch(
+        "https://snapplate-backend.onrender.com/api/mealplanner/suggest",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ goal: currentGoal, mealType: activeSlot }),
+        },
+      );
       if (res.ok) setAiSuggestions(await res.json());
     } catch (err) {
       console.error(err);
@@ -1021,7 +1027,7 @@ const MealPlanner = ({ user, onBookmark }) => {
 
     try {
       const res = await fetch(
-        "http://localhost:5000/api/mealplanner/add-recipe",
+        "https://snapplate-backend.onrender.com/api/mealplanner/add-recipe",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1062,7 +1068,7 @@ const MealPlanner = ({ user, onBookmark }) => {
     const mealType = slotOverride || activeSlot;
     try {
       const res = await fetch(
-        "http://localhost:5000/api/mealplanner/remove-recipe",
+        "https://snapplate-backend.onrender.com/api/mealplanner/remove-recipe",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1109,7 +1115,7 @@ const MealPlanner = ({ user, onBookmark }) => {
             }
           }
           const enrichRes = await fetch(
-            "http://localhost:5000/api/mealplanner/enrich-db-recipe",
+            "https://snapplate-backend.onrender.com/api/mealplanner/enrich-db-recipe",
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -1165,7 +1171,7 @@ const MealPlanner = ({ user, onBookmark }) => {
     const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     try {
       const res = await fetch(
-        "http://localhost:5000/api/nutrition/log-intake",
+        "https://snapplate-backend.onrender.com/api/nutrition/log-intake",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

@@ -101,11 +101,14 @@ const Settings = ({ user, onProfileUpdate }) => {
       return;
     }
     const imageToSave = selectedFile ? selectedFile : imageUrl;
-    await fetch("http://localhost:5000/api/users/update-name", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ uid: user.uid, newName: trimmedName }),
-    });
+    await fetch(
+      "https://snapplate-backend.onrender.com/api/users/update-name",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid: user.uid, newName: trimmedName }),
+      },
+    );
     await onProfileUpdate(trimmedName, imageToSave);
     setSelectedFile(null);
     setIsEditing(false);
@@ -131,7 +134,7 @@ const Settings = ({ user, onProfileUpdate }) => {
     ) {
       try {
         await fetch(
-          `http://localhost:5000/api/users/delete-account/${user.uid}`,
+          `https://snapplate-backend.onrender.com/api/users/delete-account/${user.uid}`,
           { method: "DELETE" },
         );
         await deleteUser(auth.currentUser);

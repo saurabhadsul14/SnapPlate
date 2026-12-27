@@ -104,7 +104,7 @@ function App() {
     }
     const debounceTimer = setTimeout(() => {
       fetch(
-        `http://localhost:5000/api/external/recipes?query=${encodeURIComponent(globalSearchKeyword)}`,
+        `https://snapplate-backend.onrender.com/api/external/recipes?query=${encodeURIComponent(globalSearchKeyword)}`,
       )
         .then((res) => res.json())
         .then((data) => {
@@ -186,7 +186,7 @@ function App() {
         }
 
         const enrichRes = await fetch(
-          "http://localhost:5000/api/mealplanner/enrich-db-recipe",
+          "https://snapplate-backend.onrender.com/api/mealplanner/enrich-db-recipe",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -237,7 +237,7 @@ function App() {
   const handleMarkAsEatenSubmit = async () => {
     try {
       const res = await fetch(
-        "http://localhost:5000/api/nutrition/log-intake",
+        "https://snapplate-backend.onrender.com/api/nutrition/log-intake",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -300,16 +300,19 @@ function App() {
     const normalized = normalizeRecipe(recipe);
 
     try {
-      const response = await fetch("http://localhost:5000/api/bookmarks/add", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://snapplate-backend.onrender.com/api/bookmarks/add",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            user_uid: user.uid,
+            ...normalized,
+          }),
         },
-        body: JSON.stringify({
-          user_uid: user.uid,
-          ...normalized,
-        }),
-      });
+      );
 
       if (response.ok) {
         alert("Recipe saved to Bookmarks!");
@@ -411,10 +414,13 @@ function App() {
         );
       }
 
-      const response = await fetch("http://localhost:5000/api/users/sync", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        "https://snapplate-backend.onrender.com/api/users/sync",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
       const data = await response.json();
       return data.image_url;
     } catch (err) {
@@ -445,7 +451,9 @@ function App() {
         );
 
         // Fetch Stats
-        fetch(`http://localhost:5000/api/dashboard/stats/${currentUser.uid}`)
+        fetch(
+          `https://snapplate-backend.onrender.com/api/dashboard/stats/${currentUser.uid}`,
+        )
           .then((res) => res.json())
           .then((data) => {
             setGeneratedCount(data.recipesGenerated);
@@ -455,7 +463,9 @@ function App() {
           })
           .catch((err) => console.error("Stats fetch error:", err));
 
-        fetch(`http://localhost:5000/api/stock/${currentUser.uid}`)
+        fetch(
+          `https://snapplate-backend.onrender.com/api/stock/${currentUser.uid}`,
+        )
           .then((res) => res.json())
           .then((data) => {
             if (Array.isArray(data)) {
@@ -499,7 +509,9 @@ function App() {
               setStockCount(data.length);
 
               // Fetch today's meal plan so we can build combined notifications
-              fetch(`http://localhost:5000/api/mealplanner/${currentUser.uid}`)
+              fetch(
+                `https://snapplate-backend.onrender.com/api/mealplanner/${currentUser.uid}`,
+              )
                 .then((r) => r.json())
                 .then((mpData) => {
                   const days = mpData?.days || [];
@@ -534,7 +546,9 @@ function App() {
           })
           .catch((err) => console.error("Error loading stock:", err));
 
-        fetch("http://localhost:5000/api/dashboard/rolling-tips")
+        fetch(
+          "https://snapplate-backend.onrender.com/api/dashboard/rolling-tips",
+        )
           .then((res) => res.json())
           .then((data) => {
             if (data && Array.isArray(data.tips)) setRollingTipsList(data.tips);
@@ -542,7 +556,7 @@ function App() {
           .catch((err) => console.error(err));
 
         fetch(
-          `http://localhost:5000/api/nutrition/daily/${currentUser.uid}/${todayStr}`,
+          `https://snapplate-backend.onrender.com/api/nutrition/daily/${currentUser.uid}/${todayStr}`,
         )
           .then((res) => res.json())
           .then((data) => {

@@ -24,7 +24,7 @@ const RecipeGenerator = ({ user, onBookmark }) => {
     setLastMode("text");
     try {
       const res = await fetch(
-        "http://localhost:5000/api/ai-recipe/generate-by-text",
+        "https://snapplate-backend.onrender.com/api/ai-recipe/generate-by-text",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -59,7 +59,7 @@ const RecipeGenerator = ({ user, onBookmark }) => {
     formData.append("customPrompt", customPrompt);
     try {
       const res = await fetch(
-        "http://localhost:5000/api/ai-recipe/generate-by-image",
+        "https://snapplate-backend.onrender.com/api/ai-recipe/generate-by-image",
         {
           method: "POST",
           body: formData,
@@ -97,7 +97,7 @@ const RecipeGenerator = ({ user, onBookmark }) => {
     setSyncStatus("syncing");
     try {
       const res = await fetch(
-        "http://localhost:5000/api/nutrition/log-intake",
+        "https://snapplate-backend.onrender.com/api/nutrition/log-intake",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

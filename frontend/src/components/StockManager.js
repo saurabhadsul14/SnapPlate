@@ -8,7 +8,7 @@ const StockManager = ({ user }) => {
   const [expiry, setExpiry] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/stock/${user.uid}`)
+    fetch(`https://snapplate-backend.onrender.com/api/stock/${user.uid}`)
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) setItems(data);
@@ -42,17 +42,20 @@ const StockManager = ({ user }) => {
     const formattedDateForMongo = `${day}-${month}-${year}`;
 
     try {
-      const res = await fetch("http://localhost:5000/api/stock/add", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          user_uid: user.uid,
-          name: cleanName,
-          quantity: `${qtyInt} ${qtyUnit}`,
-          expiry: formattedDateForMongo,
-          dateAdded: new Date().toISOString(),
-        }),
-      });
+      const res = await fetch(
+        "https://snapplate-backend.onrender.com/api/stock/add",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_uid: user.uid,
+            name: cleanName,
+            quantity: `${qtyInt} ${qtyUnit}`,
+            expiry: formattedDateForMongo,
+            dateAdded: new Date().toISOString(),
+          }),
+        },
+      );
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Server validation failed.");
@@ -72,9 +75,12 @@ const StockManager = ({ user }) => {
     }
 
     try {
-      const res = await fetch(`http://localhost:5000/api/stock/${id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `https://snapplate-backend.onrender.com/api/stock/${id}`,
+        {
+          method: "DELETE",
+        },
+      );
 
       if (res.ok) {
         setItems((prev) => prev.filter((item) => item._id !== id));

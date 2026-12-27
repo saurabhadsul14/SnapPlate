@@ -27,7 +27,7 @@ const RecipeModal = ({
     setSyncStatus("syncing");
     try {
       const res = await fetch(
-        "http://localhost:5000/api/nutrition/log-intake",
+        "https://snapplate-backend.onrender.com/api/nutrition/log-intake",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
